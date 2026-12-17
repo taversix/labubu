@@ -2,6 +2,8 @@
 # 新的模型管理器：加载指定模型、加载一类模型
 
 import rospy
+import sys
+import random
 from pathlib import Path
 from gazebo_msgs.srv import SpawnModel, DeleteModel, GetWorldProperties
 from std_msgs.msg import Empty, String
@@ -28,9 +30,9 @@ CATEGORIES = {
 }
 
 ROOMS = [
-    ("A", 2.55, -2.22),
-    ("B", 1.00, -1.50),
-    ("C", 1.00, -2.98),
+    ("A", (2.30, 2.80), (-2.47, -1.97)),
+    ("B", (0.75, 1.25), (-1.75, -1.25)),
+    ("C", (0.75, 1.25), (-3.23, -2.73)),
 ]
 
 """
@@ -43,6 +45,7 @@ Service	                        功能
 /gazebo/get_world_properties	获取世界属性及模型列表
 ----------------------------    -------------------
 """
+
 # 删除模型回调
 def on_del(msg):
     # 获取所有模型实例的名称
@@ -77,16 +80,14 @@ def on_spawn(msg):
         rospy.logerr(f"读取模型文件失败：{e}")
         return
     # 依次生成三个房间的模型
-    for item, (room, x, y) in zip(selected, ROOMS):
+    for item, (room, x_range, y_range) in zip(selected, ROOMS):
         category, name = MODELS[item]
         instance = f"new_{category}_{name}_{room}"
-
         pose = Pose()
-        pose.position.x = x
-        pose.position.y = y
+        pose.position.x = random.uniform(*x_range)
+        pose.position.y = random.uniform(*y_range)
         pose.position.z = 0.0
         pose.orientation.w = 1.0
-
         try:
             ret = spawn_client(
                 instance,
@@ -95,18 +96,25 @@ def on_spawn(msg):
                 pose,
                 "world"
             )
-
             if ret.success:
                 rospy.loginfo(f"房间 {room}：生成 {item} 成功")
             else:
                 rospy.logerr(f"生成 {instance} 失败：{ret.status_message}")
-
         except rospy.ServiceException as e:
             rospy.logerr(f"生成 {instance} 时发生服务异常：{e}")
 
-
+# 判断节点数量，确定启动方式
+is_daemon = False
+args = rospy.myargv(sys.argv)
+if len(args) == 1:
+    is_daemon = True
+elif len(args) == 2:
+    is_daemon = False
+else:
+    rospy.logerr("参数数量错误！")
+    sys.exit(1)
 # 初始化节点
-rospy.init_node("new_models_manager")
+rospy.init_node("new_models_manager", anonymous=not is_daemon)
 # 创建客户端
 spawn_client = rospy.ServiceProxy("/gazebo/spawn_sdf_model", SpawnModel)
 del_client = rospy.ServiceProxy("/gazebo/delete_model", DeleteModel)
@@ -117,8 +125,16 @@ spawn_client.wait_for_service()
 del_client.wait_for_service()
 get_prop_client.wait_for_service()
 rospy.logwarn("完成")
-# 创建加载模型请求、删除模型请求订阅者
-del_sub = rospy.Subscriber("~del", Empty, on_del)
-spawn_sub = rospy.Subscriber("~spawn", String, on_spawn)
-# 监听话题
-rospy.spin()
+# 根据参数数量判断是否监听
+if is_daemon:
+    # 创建加载模型请求、删除模型请求订阅者
+    del_sub = rospy.Subscriber("~del", Empty, on_del)
+    spawn_sub = rospy.Subscriber("~spawn", String, on_spawn)
+    # 监听话题
+    rospy.spin()
+else:
+    cmd = sys.argv[1]
+    if cmd in ("del", "kill", "删除"):
+        on_del(Empty())
+    else:
+        on_spawn(String(data=cmd))
