@@ -1,0 +1,135 @@
+material AppleMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture apple.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material BananaMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture banana.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material WatermelonMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture watermelon.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material CokeMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture coke.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material MilkMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture milk.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material CakeMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture cake.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material PepperMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture pepper.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material TomatoMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture tomato.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
+material PotatoMaterial
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture potato.png
+                scale 1 1
+                rotate 90
+            }
+        }
+    }
+}
