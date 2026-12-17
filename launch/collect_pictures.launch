@@ -1,0 +1,7 @@
+<launch>
+    <!-- 仅负责 labubu 包内业务 -->
+    <!-- 打开 RQT 截图工具 -->
+    <node pkg="labubu" type="rqt_screenshot_helper.py" name="rqt_screenshot_helper" />
+    <!-- 打开 遥控器 RQT工具 连接器 -->
+    <node pkg="labubu" type="remote_rqt_connector.py" name="remote_rqt_connector" />
+</launch>
