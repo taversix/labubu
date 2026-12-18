@@ -1,5 +1,7 @@
 <launch>
     <!-- 仅负责 labubu 包内业务 -->
+    <!-- 打开 模型管理器 -->
+    <node pkg="labubu" type="new_models_manager.py" name="new_models_manager.py" />
     <!-- 打开 RQT 截图工具 -->
     <node pkg="labubu" type="rqt_screenshot_helper.py" name="rqt_screenshot_helper" />
     <!-- 打开 遥控器 RQT工具 连接器 -->

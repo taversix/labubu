@@ -133,7 +133,7 @@ if is_daemon:
     # 监听话题
     rospy.spin()
 else:
-    cmd = sys.argv[1]
+    cmd = args[1]
     if cmd in ("del", "kill", "删除"):
         on_del(Empty())
     else:
