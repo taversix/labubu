@@ -19,7 +19,7 @@ def on_button(msg):
         print("按钮 1 被按下：RQT-ImageView 截图")
         res = rqt_screenshot_client()
         if not res.success:
-            rospy.logwarn("截图失败！", res.message)
+            rospy.logwarn(f"截图失败！{res.message}")
     # 按钮 2 被按下，删除所有模型
     if id == 2:
         print("按钮 2 被按下：删除所有模型")
