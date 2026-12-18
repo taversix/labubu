@@ -11,6 +11,8 @@ I_AM_TIRED = [
     "甜品", "可乐", "牛奶", "蛋糕",
 ]
 
+is_spawning = False
+
 # 按钮回调
 def on_button(msg):
     id = msg.data
@@ -22,6 +24,8 @@ def on_button(msg):
             rospy.logwarn("截图失败！", res.message)
     # 按钮 2 被按下，删除所有模型
     if id == 2:
+        while(is_spawning):
+            pass
         print("按钮 2 被按下：删除所有模型")
         del_msg = Empty()
         del_pub.publish(del_msg)
@@ -31,9 +35,12 @@ def on_button(msg):
 
 # 文本回调
 def on_text(msg):
+    is_spawning = True
     text = msg.data
     if text in I_AM_TIRED:
         spawn_pub.publish(msg)
+    rospy.sleep(3)
+    is_spawning = False
 
 # 初始化节点
 rospy.init_node("remote_rqt_connector")
